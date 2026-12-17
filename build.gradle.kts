@@ -16,7 +16,14 @@ java {
 }
 
 repositories {
-    mavenCentral(); mavenLocal()
+    maven {
+        name = "nexus"
+        url = uri("http://localhost:8081/repository/maven-snapshots/")
+        isAllowInsecureProtocol = true
+        credentials(PasswordCredentials::class)
+    }
+    mavenCentral();
+    //mavenLocal() // We are using NEXUS now.
 }
 
 
